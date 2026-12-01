@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barrios Fiesta Coffee</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- React, ReactDOM and Babel from a CDN: no build step, no npm -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"><p class="boot">Loading Barrios Fiesta Coffee...</p></div>
+
+  <!-- VIEW files (JSX, translated by Babel in the browser) -->
+  <script type="text/babel" data-presets="react" src="Shared.js"></script>
+  <script type="text/babel" data-presets="react" src="Home.js"></script>
+  <script type="text/babel" data-presets="react" src="Catalog.js"></script>
+  <script type="text/babel" data-presets="react" src="ProductDetail.js"></script>
+
+  <!-- APP: connects each screen (View) to its hook (ViewModel) -->
+  <script type="text/babel" data-presets="react" data-type="module">
+    import { useRoute } from "./Router.js";
+    import { useHome, useCatalog, useProductDetail } from "./CatalogViewModel.js";
+
+    function HomeScreen() {
+      const vm = useHome();
+      return <Home vm={vm} />;
+    }
+
+    function ListScreen({ category }) {
+      const vm = useCatalog(category);
+      return <Catalog vm={vm} />;
+    }
+
+    function DetailScreen({ id }) {
+      const vm = useProductDetail(id);
+      return <ProductDetail vm={vm} />;
+    }
+
+    function App() {
+      const route = useRoute();
+      return (
+        <>
+          <SiteHeader />
+          <main className="page">
+            {route.screen === "home" && <HomeScreen />}
+            {route.screen === "list" && <ListScreen key={route.category} category={route.category} />}
+            {route.screen === "detail" && <DetailScreen key={route.id} id={route.id} />}
+          </main>
+          <SiteFooter />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

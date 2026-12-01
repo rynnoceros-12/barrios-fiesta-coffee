@@ -1,0 +1,14 @@
+# AI Usage
+
+| Date | Tool | What I asked for | What I kept or changed | How I checked it |
+| --- | --- | --- | --- | --- |
+| Dec 1 | Claude | Product ideas for our "Spanish latte + Filipino flavor" concept, with authentic ingredients per place | Kept the place-named lattes (Baguio strawberry, Batangas barako batirol, Davao durian...). I chose Davao Durian as sold out because durian is out of season | Checked each ingredient really comes from that place; matched the names and prices to our group's concept |
+| Dec 1 | Claude | `db/schema.sql` and `db/seed.sql` from the assignment's starting tables | Kept the three-table shape; added a `description` column for each latte's ingredient story | Ran both in a blank Supabase project and saw the 8 rows in the Table Editor |
+| Dec 1 | Claude | `CatalogModel.js` (the Supabase calls) | Kept the three calls (list, list narrowed, detail); kept the friendly message when the network fails | Watched the requests in the Network tab: query string, status 200, JSON response |
+| Dec 1 | Claude | `CatalogViewModel.js` (hooks, four states, computed field) | Set the low-stock limit to 4; kept `availabilityOf` as my one computed field | Predict-then-run on `availabilityOf` (see `docs/predict-then-run.md`); searched "zzz" for Empty; went Offline in DevTools for Error + Retry |
+| Dec 1 | Claude | The Views (`Home.js`, `Catalog.js`, `ProductDetail.js`, `Shared.js`) and `styles.css` | Kept the JSX; checked there is no `fetch` and no `useState` in any View file | Opened a real id and a wrong id (`#/product/999`); Claude also tested every screen at 375px wide and found no sideways scrolling |
+| Dec 1 | ChatGPT | One picture with 8 iced Spanish lattes, each with its local ingredient (strawberry, durian, mango, ube...) | Used it as our product photos | Checked each glass matches its latte's ingredient |
+| Dec 1 | Claude | Cut our one product photo grid into 8 separate pictures and link each to its latte in `seed.sql` | Kept the 8 pictures in `images/`, one per latte | Opened every latte's Detail page and checked the right photo shows |
+| Dec 1 | Claude | Help with predict-then-run: which 3 inputs to test on `availabilityOf` and how to trace them through the rules | Used its 3 inputs (4, -1, "3") and its traced predictions; learned that `<=` includes the edge and that JavaScript turns "3" into 3 when comparing | Ran all 3 myself in the browser Console and pasted the real output |
+| Dec 1 | Claude | Suggested answers for the six reflection questions | Read each answer against what I saw while testing (orders answered 401, Offline then Retry, zzz search) and kept the ones true to my build | Checked the word count is under 400 and every fact matches my own project |
+| Dec 1 | Claude | `README.md` draft | Edited it to describe my own business and setup | Read it against the 600-word limit |

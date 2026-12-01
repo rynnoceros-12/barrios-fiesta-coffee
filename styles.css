@@ -1,0 +1,149 @@
+/* Barrios Fiesta Coffee: mobile first (works at 375px wide) */
+:root {
+  --cream: #faf5ee;
+  --card: #ffffff;
+  --ink: #2b1d14;
+  --muted: #6b5a4c;
+  --line: #e7dccd;
+  --brand: #7a3e1d;
+  --brand-ink: #ffffff;
+  --luzon: #2f6b3a;
+  --visayas: #1f5a85;
+  --mindanao: #9a3b1e;
+  --ok-bg: #e3f1e5;  --ok-ink: #1d5a2a;
+  --low-bg: #fff1d6; --low-ink: #7a4b00;
+  --out-bg: #fbe3e1; --out-ink: #8f1d14;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+a { color: var(--brand); }
+h1, h2, h3 { line-height: 1.2; }
+.boot { padding: 24px 16px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* Header / footer */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 16px; background: var(--brand); color: var(--brand-ink);
+}
+.brand {
+  color: var(--brand-ink); font-weight: 800; text-decoration: none; font-size: 1.05rem;
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+.nav { display: flex; gap: 4px; }
+.nav a {
+  color: var(--brand-ink); text-decoration: none; font-weight: 600;
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 8px;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.15); }
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 32px 16px; }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 16px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0;
+  background: var(--brand); color: var(--brand-ink); font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-secondary { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+
+/* Home */
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 18px; }
+.hero h1 { font-size: 1.6rem; margin: 4px 0 16px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 0; }
+.region-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.region-links a {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; background: var(--cream);
+}
+.section-title, .page-title { margin: 24px 0 12px; }
+
+/* Search + chips */
+.search { display: flex; gap: 8px; margin-bottom: 12px; }
+.search input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font: inherit;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-transform: capitalize;
+}
+.chip-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.result-count { color: var(--muted); margin: 0 0 8px; }
+
+/* Product grid + cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.card {
+  display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink);
+}
+.card:hover { border-color: var(--brand); }
+.card-body { padding: 10px 12px 14px; }
+.card-title { font-size: 0.98rem; margin: 0 0 8px; }
+.card-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.price { font-weight: 800; }
+
+/* Picture tile (until real photos arrive) */
+.tile {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; color: #fff; background: var(--brand);
+}
+img.tile { display: block; aspect-ratio: 1 / 1; object-position: center 40%; background: var(--line); }
+.tile-luzon { background: var(--luzon); }
+.tile-visayas { background: var(--visayas); }
+.tile-mindanao { background: var(--mindanao); }
+.tile-cup { font-size: 2.2rem; }
+.tile-region { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; font-size: 0.8rem; }
+.tile-large { border-radius: 16px; max-height: 420px; }
+.tile-large .tile-cup { font-size: 3.5rem; }
+
+/* Badges: the computed field */
+.badge { font-size: 0.78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.badge-in-stock { background: var(--ok-bg); color: var(--ok-ink); }
+.badge-low { background: var(--low-bg); color: var(--low-ink); }
+.badge-sold-out { background: var(--out-bg); color: var(--out-ink); }
+
+/* Detail */
+.detail { display: grid; gap: 16px; }
+.back-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.detail h1 { margin: 4px 0 10px; font-size: 1.6rem; }
+.description { font-size: 1.05rem; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.note-soldout { background: var(--out-bg); color: var(--out-ink); border-color: transparent; font-weight: 600; }
+
+/* The 4 states */
+.state {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px 18px; text-align: center;
+}
+.state h2 { margin-top: 0; }
+.state-error { border-color: var(--out-ink); }
+.state-error h2 { color: var(--out-ink); }
+.spinner {
+  width: 32px; height: 32px; margin: 0 auto 8px; border-radius: 50%;
+  border: 4px solid var(--line); border-top-color: var(--brand); animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 720px) {
+  .hero { padding: 40px 36px; }
+  .hero h1 { font-size: 2.2rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .detail { grid-template-columns: 1fr 1fr; align-items: start; }
+  .detail .back-link { grid-column: 1 / -1; }
+}
